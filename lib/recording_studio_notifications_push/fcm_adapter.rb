@@ -14,8 +14,10 @@ module RecordingStudioNotificationsPush
     end
 
     def deliver(notification:, delivery:)
-      event = Event.wrap(notification, delivery: delivery)
-      deliver_each(installations_for(event), build_send_payload(event, delivery))
+      RecordingStudioNotifications.with_recipient_locale(notification&.recipient) do
+        event = Event.wrap(notification, delivery: delivery)
+        deliver_each(installations_for(event), build_send_payload(event, delivery))
+      end
     end
 
     def available_for?(recipient:, **)

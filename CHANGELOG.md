@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.12.0
+
+### Breaking
+
+- Requires `recording_studio_notifications` `>= 0.23.0`, `< 2.0`.
+- `FcmAdapter#deliver` renders inside
+  `RecordingStudioNotifications.with_recipient_locale(notification.recipient)`.
+  Title and body come from `delivery_payload_for`. This gem does not read a
+  `title` or `body` column. A blank title uses
+  `recording_studio.notifications_push.payloads.fallback_title` in the
+  recipient's locale.
+- That locale is `recipient.locale` when the value is one of
+  `I18n.available_locales`. Otherwise it is `I18n.default_locale`.
+
+### Changed
+
+- Development and dummy apps pin notifications `v0.23.0` (`~> 0.23`).
+- The dummy registers `:push_demo` with `label_key:` and sends demo notices
+  with `title_key:`, `body_key:`, and `params:`.
+- The dummy copies Notifications migration
+  `20261203010000_replace_notification_text_with_translation_keys`.
+
+### Upgrade notes
+
+- Bump to `0.12.0`. This gem adds no migration of its own.
+- Install Notifications `0.23.0` or newer and run its migration
+  `20261203010000`. That migration deletes every row in
+  `recording_studio_notifications_replies`, then
+  `recording_studio_notifications_deliveries`, then
+  `recording_studio_notifications_notifications`. Preference rows stay.
+  Push installation rows stay.
+- Replace `register(..., label:)` with `label_key:`. Replace `notify`
+  `title:` and `body:` with `title_key:`, `body_key:`, and `params:`.
+- Device tokens, who is notified, invalid-token handling, and retry behavior
+  stay the same. This channel still does not implement `deliver_rollup`.
+
 ## 0.11.0
 
 ### Changed

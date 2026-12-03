@@ -16,8 +16,8 @@ class DemoNotificationsTest < ActionDispatch::IntegrationTest
     @notification = RecordingStudioNotifications.notify(
       notification_type: :push_demo,
       recipient: @user,
-      title: "Demo detail ping",
-      body: "Open me from a push click.",
+      title_key: "dummy.notifications.push_demo.detail.title",
+      body_key: "dummy.notifications.push_demo.detail.body",
       url: demo_latest_notification_path,
       actor: @user
     )
@@ -60,8 +60,8 @@ class DemoNotificationsTest < ActionDispatch::IntegrationTest
     other_notification = RecordingStudioNotifications.notify(
       notification_type: :push_demo,
       recipient: other,
-      title: "Private ping",
-      body: "Not yours.",
+      title_key: "dummy.notifications.push_demo.private.title",
+      body_key: "dummy.notifications.push_demo.private.body",
       actor: other,
       deliver_later: true
     )

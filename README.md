@@ -23,7 +23,7 @@ This channel does **not** implement rollups / `deliver_rollup`.
 Runtime dependencies, from the versions this gem is tested with:
 
 - `recording_studio` `>= 7.3.0`, `< 8.0`
-- `recording_studio_notifications` `>= 0.19.0`, `< 2.0`
+- `recording_studio_notifications` `>= 0.23.0`, `< 2.0`
 - `recording_studio_metrics` `>= 0.9.0`, `< 2.0`
 - `flat_pack` `>= 0.1.0`, `< 2.0`
 - `rails` `>= 8.1.0`, `< 9.0`
@@ -136,7 +136,7 @@ without it.
 ```ruby
 RecordingStudioNotifications.register_notification_type(
   :page_comment,
-  label: "Page comment",
+  label_key: "notifications.types.page_comment.label",
   default_channels: %i[in_app push],
   available_channels: %i[in_app email push]
 )
@@ -144,11 +144,17 @@ RecordingStudioNotifications.register_notification_type(
 RecordingStudioNotifications.notify(
   notification_type: :page_comment,
   recipient: user,
-  title: "New comment",
-  body: "A collaborator commented on your page.",
+  title_key: "notifications.page_comment.title",
+  body_key: "notifications.page_comment.body",
+  params: { name: page.title },
   url: page_url(page)
 )
 ```
+
+Put those strings in the host locale file. Notifications 0.23 stores the keys
+and renders them later. Run that gem's migration `20261203010000` before you
+boot. It deletes notification, delivery, and reply rows. Preference rows and
+push installation rows stay.
 
 ## Device registration
 
@@ -182,9 +188,16 @@ complete French override you can copy.
 gem does not declare it. Hosts that want a language selector add that gem
 themselves.
 
-Notification titles and bodies stored on the parent notification (or written
-by other gems) stay as written. Device labels you store yourself stay as
-written. Browser labels generated from a user agent follow the current locale.
+Push renders each notice in the recipient's language.
+`FcmAdapter#deliver` runs inside
+`RecordingStudioNotifications.with_recipient_locale`. Title and body come
+from `delivery_payload_for`. A blank title uses
+`recording_studio.notifications_push.payloads.fallback_title` in that same
+locale. When `recipient.locale` is missing from `I18n.available_locales`,
+the locale is `I18n.default_locale`.
+
+Device labels you store stay as written. Browser labels generated from a
+user agent follow the locale of that request.
 
 JavaScript has no hard-coded English. The devices Stimulus controller reads
 copy from a `copy` value rendered from I18n (the same idea as Flatpack's
@@ -205,9 +218,9 @@ gem "recording_studio_trashable", "~> 1.3",
     github: "bowerbird-app/RecordingStudio_trashable",
     tag: "v1.3.0",
     require: false
-gem "recording_studio_notifications", "~> 0.21",
+gem "recording_studio_notifications", "~> 0.23",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.21.0"
+    tag: "v0.23.0"
 gem "recording_studio_api", "~> 1.21",
     github: "bowerbird-app/RecordingStudio_api",
     tag: "v1.21.2",

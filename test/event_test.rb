@@ -3,7 +3,7 @@
 require "test_helper"
 
 class EventTest < Minitest::Test
-  Notification = Struct.new(:id, :title, :body, :url, :recipient, :metadata, keyword_init: true)
+  Notification = Struct.new(:id, :title, :body, :url, :recipient, :metadata, :notification_type, keyword_init: true)
 
   def test_wrap_normalizes_title_body_and_url
     event = RecordingStudioNotificationsPush::Event.wrap(
@@ -13,8 +13,10 @@ class EventTest < Minitest::Test
         body: "Body",
         url: "/safe",
         recipient: Object.new,
-        metadata: { a: 1, icon: "/push-icon-coral.png" }
-      )
+        metadata: { a: 1, icon: "/push-icon-coral.png" },
+        notification_type: :generic
+      ),
+      delivery: Object.new
     )
 
     assert_equal "1", event.id
@@ -35,7 +37,8 @@ class EventTest < Minitest::Test
 
   def test_stored_title_is_not_replaced_by_locale
     event = RecordingStudioNotificationsPush::Event.wrap(
-      Notification.new(id: "1", title: "Jo likes the new heading")
+      Notification.new(id: "1", title: "Jo likes the new heading", notification_type: :generic),
+      delivery: Object.new
     )
 
     assert_equal "Jo likes the new heading", event.title
@@ -122,13 +125,16 @@ class EventTest < Minitest::Test
   end
 
   def test_wrap_returns_the_same_event_when_there_is_no_delivery
-    event = RecordingStudioNotificationsPush::Event.wrap(Notification.new(id: "1", title: "T"))
+    event = RecordingStudioNotificationsPush::Event.wrap(
+      Notification.new(id: "1", title: "T", notification_type: :generic),
+      delivery: Object.new
+    )
 
     assert_same event, RecordingStudioNotificationsPush::Event.wrap(event)
     assert_equal "T", event.title
   end
 
-  def test_reads_a_hash_notification_and_freezes_its_metadata
+  def test_hash_notification_ignores_title_keys_and_freezes_metadata
     event = RecordingStudioNotificationsPush::Event.wrap(
       {
         "id" => "9",
@@ -141,8 +147,8 @@ class EventTest < Minitest::Test
     )
 
     assert_equal "9", event.id
-    assert_equal "From the hash", event.title
-    assert_equal "Body", event.body
+    assert_equal "Notification", event.title
+    assert_nil event.body
     assert_equal "/hash", event.url
     assert_equal "user-9", event.recipient
     assert_equal "/i.png", event.icon
@@ -159,6 +165,51 @@ class EventTest < Minitest::Test
     assert event.metadata.frozen?
   end
 
+  def test_blank_payload_title_uses_the_recipient_locale
+    recipient = Struct.new(:locale).new(:fr)
+
+    with_recipient_locale_catalog do
+      event = RecordingStudioNotificationsPush::Event.wrap(
+        Notification.new(id: "1", title: "  ", recipient: recipient, notification_type: :generic),
+        delivery: Object.new
+      )
+
+      assert_equal "Avis", event.title
+    end
+  end
+
+  def test_unavailable_recipient_locale_uses_the_default_locale
+    recipient = Struct.new(:locale).new("de")
+
+    with_recipient_locale_catalog do
+      I18n.locale = :fr
+      event = RecordingStudioNotificationsPush::Event.wrap(
+        Notification.new(id: "1", title: "  ", recipient: recipient, notification_type: :generic),
+        delivery: Object.new
+      )
+
+      assert_equal "Notification", event.title
+    end
+  end
+
+  def test_blank_delivery_payload_does_not_read_notification_title_or_body
+    notification = Notification.new(
+      id: "1",
+      title: "Column title",
+      body: "Column body",
+      notification_type: :event_column_probe,
+      recipient: Object.new
+    )
+    RecordingStudioNotifications.register_delivery_payload_resolver(:event_column_probe) do
+      { title: " ", body: " " }
+    end
+
+    event = RecordingStudioNotificationsPush::Event.wrap(notification, delivery: Object.new)
+
+    assert_equal "Notification", event.title
+    assert_nil event.body
+  end
+
   def test_drops_urls_with_control_characters
     event = RecordingStudioNotificationsPush::Event.wrap(
       Notification.new(id: "1", title: "T", url: "/safe\n", metadata: { icon: "/icon\u0000.png" })
@@ -169,6 +220,20 @@ class EventTest < Minitest::Test
   end
 
   private
+
+  def with_recipient_locale_catalog
+    available = I18n.available_locales
+    locale = I18n.locale
+    I18n.available_locales = %i[en fr]
+    I18n.backend.store_translations(
+      :fr,
+      recording_studio: { notifications_push: { payloads: { fallback_title: "Avis" } } }
+    )
+    yield
+  ensure
+    I18n.available_locales = available
+    I18n.locale = locale
+  end
 
   def with_allowed_hosts(hosts)
     configuration = RecordingStudioNotifications.configuration

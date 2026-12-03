@@ -13,13 +13,13 @@ class HomeController < ApplicationController
   def create_test_notification
     icon_key = params[:icon].to_s
     icon_path = TEST_NOTIFICATION_ICONS[icon_key]
-    title, body = test_notification_copy(icon_key)
+    title_key, body_key = test_notification_keys(icon_key)
 
     @notification = RecordingStudioNotifications.notify(
       notification_type: :push_demo,
       recipient: current_user,
-      title: title,
-      body: body,
+      title_key: title_key,
+      body_key: body_key,
       url: demo_latest_notification_path,
       actor: current_user,
       metadata: icon_metadata(icon_path)
@@ -43,18 +43,12 @@ class HomeController < ApplicationController
     { icon: icon_path, image: icon_path }
   end
 
-  def test_notification_copy(icon_key)
-    case icon_key
-    when "coral"
-      ["Coral icon ping", "OS banner should show the coral thumbnail."]
-    when "teal"
-      ["Teal icon ping", "OS banner should show the teal thumbnail."]
-    else
-      [
-        "Test ping",
-        "Sent with your notification settings — inbox, email, and push as enabled."
-      ]
-    end
+  def test_notification_keys(icon_key)
+    variant = %w[coral teal].include?(icon_key) ? icon_key : "default"
+    [
+      "dummy.notifications.push_demo.#{variant}.title",
+      "dummy.notifications.push_demo.#{variant}.body"
+    ]
   end
 
   # Same set the bell counts. Walk newest first in short batches and stop at

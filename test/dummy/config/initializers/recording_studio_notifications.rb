@@ -8,11 +8,9 @@ end
 Rails.application.config.to_prepare do
   RecordingStudioNotifications.register_notification_type(
     :push_demo,
-    label: "Push demo",
+    label_key: "dummy.notifications.types.push_demo.label",
     category: :general,
     default_channels: %i[in_app email push],
     available_channels: %i[in_app email push]
   )
-rescue ArgumentError
-  # Type may already be registered during reload.
 end

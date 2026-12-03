@@ -29,17 +29,18 @@ module RecordingStudioNotificationsPush
     end
 
     def title
-      value = resolved_delivery_payload&.title
-      value = attribute(:title) if value.blank?
-      return sanitize_header_text(value) if value.present?
+      in_recipient_locale do
+        value = resolved_delivery_payload&.title
+        return sanitize_header_text(value) if value.present?
 
-      Copy.t("payloads.fallback_title")
+        Copy.t("payloads.fallback_title")
+      end
     end
 
     def body
-      value = resolved_delivery_payload&.body
-      value = attribute(:body) if value.blank?
-      value.to_s.presence
+      in_recipient_locale do
+        resolved_delivery_payload&.body.to_s.presence
+      end
     end
 
     def url
@@ -70,6 +71,12 @@ module RecordingStudioNotificationsPush
 
     def recipient
       attribute(:recipient)
+    end
+
+    private
+
+    def in_recipient_locale(&)
+      RecordingStudioNotifications.with_recipient_locale(recipient, &)
     end
   end
 end

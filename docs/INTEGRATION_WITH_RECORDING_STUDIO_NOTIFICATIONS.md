@@ -29,9 +29,14 @@ rollup channel.
 
 ## Delivery flow
 
-1. Host calls `RecordingStudioNotifications.notify(...)` with `:push` selected.
+1. Host calls `RecordingStudioNotifications.notify(...)` with `title_key:`,
+   `body_key:`, and `params:`, and with `:push` selected.
 2. Parent creates a delivery row and invokes the registered adapter.
-3. `FcmAdapter` loads active `Installation` rows for the recipient.
+3. `FcmAdapter#deliver` renders inside
+   `RecordingStudioNotifications.with_recipient_locale(notification.recipient)`,
+   then loads active `Installation` rows for that recipient. Title and body
+   come from `delivery_payload_for`. A blank title uses the fallback key
+   `recording_studio.notifications_push.payloads.fallback_title`.
 4. Each installation is targeted FID-first (`firebase_installation_id`, then
    `legacy_fcm_token`).
 5. `FcmClient` exchanges `FIREBASE_SERVICE_ACCOUNT_JSON` for a Google OAuth
