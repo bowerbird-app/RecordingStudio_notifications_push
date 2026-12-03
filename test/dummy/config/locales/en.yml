@@ -19,6 +19,29 @@ en:
     home:
       title: Push notifications
       subtitle: Dummy host for the Recording Studio Firebase push channel.
+    notifications:
+      types:
+        push_demo:
+          label: Push demo
+      push_demo:
+        coral:
+          title: Coral icon ping
+          body: OS banner should show the coral thumbnail.
+        teal:
+          title: Teal icon ping
+          body: OS banner should show the teal thumbnail.
+        default:
+          title: Test ping
+          body: Sent with your notification settings. Inbox, email, and push follow what you enabled.
+        ping:
+          title: "%{label}"
+          body: Inbox scope check
+        detail:
+          title: Demo detail ping
+          body: Open me from a push click.
+        private:
+          title: Private ping
+          body: Not yours.
     theme:
       label: Theme
       group: Theme

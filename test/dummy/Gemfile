@@ -3,11 +3,11 @@ source "https://rubygems.org"
 # Use the recording_studio_notifications_push engine
 gem "recording_studio_notifications_push", path: "../.."
 
-gem "recording_studio_notifications", "~> 0.21",
+gem "recording_studio_notifications", "~> 0.23",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.21.0"
+    tag: "v0.23.0"
 
-# Notifications 0.21.0 depends on Recording Studio API (not on RubyGems).
+# Notifications 0.23.0 depends on Recording Studio API (not on RubyGems).
 # API needs Moveable and Icons.
 # require: false keeps the API engine off this dummy. Loading it also loads
 # Admin, and the devices metrics tests cover the path where Admin is absent.

@@ -1,5 +1,23 @@
 # Migration notes
 
+## 0.12.0
+
+### Host app steps
+
+1. Bump to `0.12.0`. This gem adds no migration. Device tokens, retry, and who
+   receives a push stay the same.
+2. Install `recording_studio_notifications` `>= 0.23.0`, `< 2.0`.
+3. Run Notifications migration `20261203010000`. It deletes every notification,
+   delivery, and reply row, then replaces `title` and `body` with `title_key`,
+   `body_key`, and `params`. Preference rows stay. Push installation rows stay.
+   `down` is irreversible.
+4. Replace `register(..., label:)` with `label_key:` (a full I18n key). Replace
+   `notify` / `notify_each` / `notify_fan_out` arguments `title:` and `body:`
+   with `title_key:`, `body_key:`, and `params:`.
+5. Push renders with `with_recipient_locale`. Set `recipient.locale` to a value
+   in `I18n.available_locales` when the person should get that language.
+   Anything else uses `I18n.default_locale`.
+
 ## 0.11.0
 
 ### Host app steps

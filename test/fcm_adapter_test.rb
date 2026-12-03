@@ -368,6 +368,98 @@ class FcmAdapterTest < Minitest::Test
     assert_equal ["fid-ok"], tokens
   end
 
+  def test_fallback_title_follows_the_recipient_locale
+    client = deliver_payload(title: "  ", locale: :fr)
+
+    assert_equal "Avis", client.calls.first[:title]
+  end
+
+  def test_unavailable_recipient_locale_falls_back_to_the_default_locale
+    client = deliver_payload(title: "  ", locale: "de", viewer_locale: :fr)
+
+    assert_equal "Notification", client.calls.first[:title]
+  end
+
+  def test_blank_delivery_payload_ignores_notification_title_and_body
+    client = FakeClient.new([{ ok: true, status: 200, disable: false }])
+    adapter = RecordingStudioNotificationsPush::FcmAdapter.new(
+      configuration: @configuration,
+      client: client,
+      installation_class: FakeInstallationClass.new([FakeInstallation.new(fid: "fid-1")])
+    )
+    notification = Notification.new(
+      id: "n-column",
+      title: "Column title",
+      body: "Column body",
+      recipient: FakeRecipient.new(id: "user-1"),
+      notification_type: :adapter_column_probe
+    )
+    RecordingStudioNotifications.register_delivery_payload_resolver(:adapter_column_probe) do
+      { title: " ", body: " " }
+    end
+
+    adapter.deliver(notification: notification, delivery: Delivery.new("d-column"))
+
+    assert_equal "Notification", client.calls.first[:title]
+    assert_nil client.calls.first[:body]
+  end
+
+  def test_delivery_payload_is_sent_when_title_and_body_cannot_be_read
+    client = FakeClient.new([{ ok: true, status: 200, disable: false }])
+    adapter = RecordingStudioNotificationsPush::FcmAdapter.new(
+      configuration: @configuration,
+      client: client,
+      installation_class: FakeInstallationClass.new([FakeInstallation.new(fid: "fid-1")])
+    )
+    notification = Notification.new(
+      id: "n-rendered",
+      recipient: FakeRecipient.new(id: "user-1"),
+      notification_type: :adapter_rendered_probe
+    )
+    notification.define_singleton_method(:title) { raise "read title" }
+    notification.define_singleton_method(:body) { raise "read body" }
+    RecordingStudioNotifications.register_delivery_payload_resolver(:adapter_rendered_probe) do
+      { title: "From the payload", body: "Rendered body" }
+    end
+
+    adapter.deliver(notification: notification, delivery: Delivery.new("d-rendered"))
+
+    assert_equal "From the payload", client.calls.first[:title]
+    assert_equal "Rendered body", client.calls.first[:body]
+  end
+
+  def deliver_payload(title:, locale:, viewer_locale: :en)
+    available = I18n.available_locales
+    previous = I18n.locale
+    I18n.available_locales = %i[en fr]
+    I18n.locale = viewer_locale
+    I18n.backend.store_translations(
+      :fr,
+      recording_studio: { notifications_push: { payloads: { fallback_title: "Avis" } } }
+    )
+    client = FakeClient.new([{ ok: true, status: 200, disable: false }])
+    adapter = RecordingStudioNotificationsPush::FcmAdapter.new(
+      configuration: @configuration,
+      client: client,
+      installation_class: FakeInstallationClass.new([FakeInstallation.new(fid: "fid-1")])
+    )
+    recipient = FakeRecipient.new(id: "user-locale")
+    recipient.define_singleton_method(:locale) { locale }
+    adapter.deliver(
+      notification: Notification.new(
+        id: "n-locale",
+        title: title,
+        recipient: recipient,
+        notification_type: :generic
+      ),
+      delivery: Delivery.new("d-locale")
+    )
+    client
+  ensure
+    I18n.available_locales = available
+    I18n.locale = previous
+  end
+
   def test_delivery_fails_when_every_installation_is_missing_a_token
     blank = FakeInstallation.new(fid: " ")
     client = FakeClient.new([])

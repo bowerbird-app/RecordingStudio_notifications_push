@@ -71,7 +71,7 @@
     code: <<~'CODE'
       RecordingStudioNotifications.register_notification_type(
         :page_comment,
-        label: "Page comment",
+        label_key: "notifications.types.page_comment.label",
         default_channels: %i[in_app push],
         available_channels: %i[in_app email push]
       )

@@ -8,9 +8,9 @@ gemspec
 # Parent gems are not published to RubyGems; resolve from GitHub.
 gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
 gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"
-gem "recording_studio_notifications", "~> 0.21",
+gem "recording_studio_notifications", "~> 0.23",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.21.0"
+    tag: "v0.23.0"
 
 email_path = ENV.fetch("RECORDING_STUDIO_NOTIFICATIONS_EMAIL_PATH", nil)
 if email_path && !email_path.strip.empty?
@@ -41,7 +41,7 @@ gem "recording_studio_trashable", "~> 1.3",
     github: "bowerbird-app/RecordingStudio_trashable",
     tag: "v1.3.0",
     require: false
-# Notifications 0.21 needs API. API needs Moveable, and Moveable needs Icons.
+# Notifications 0.23 needs API. API needs Moveable, and Moveable needs Icons.
 # require: false keeps those engines off this bundle, matching the dummy.
 gem "recording_studio_api", "~> 1.21",
     github: "bowerbird-app/RecordingStudio_api",

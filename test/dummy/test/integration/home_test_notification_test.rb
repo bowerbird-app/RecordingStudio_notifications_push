@@ -129,12 +129,13 @@ class HomeTestNotificationTest < ActionDispatch::IntegrationTest
 
   private
 
-  def notify_ping(title, root_recording: nil)
+  def notify_ping(label, root_recording: nil)
     RecordingStudioNotifications.notify(
       notification_type: :push_demo,
       recipient: @user,
-      title: title,
-      body: "Inbox scope check",
+      title_key: "dummy.notifications.push_demo.ping.title",
+      body_key: "dummy.notifications.push_demo.ping.body",
+      params: { label: label },
       actor: @user,
       root_recording: root_recording
     )
