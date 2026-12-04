@@ -137,6 +137,11 @@ without it.
 RecordingStudioNotifications.register_notification_type(
   :page_comment,
   label_key: "notifications.types.page_comment.label",
+  title_key: "notifications.page_comment.title",
+  body_key: "notifications.page_comment.body",
+  trigger_key: "notifications.page_comment.trigger",
+  params: %i[name],
+  sample_params: { name: "Ada" },
   default_channels: %i[in_app push],
   available_channels: %i[in_app email push]
 )
@@ -144,17 +149,21 @@ RecordingStudioNotifications.register_notification_type(
 RecordingStudioNotifications.notify(
   notification_type: :page_comment,
   recipient: user,
-  title_key: "notifications.page_comment.title",
-  body_key: "notifications.page_comment.body",
   params: { name: page.title },
   url: page_url(page)
 )
 ```
 
-Put those strings in the host locale file. Notifications 0.23 stores the keys
-and renders them later. Run that gem's migration `20261203010000` before you
-boot. It deletes notification, delivery, and reply rows. Preference rows and
-push installation rows stay.
+Put the title, body, and trigger strings in the host locale file. The
+registration defines that copy. `notify` passes the declared params.
+Passing `title_key` or `body_key` raises `ArgumentError`. Notifications
+copies the keys from the type onto the row and renders them later.
+`params` may be an empty array. `sample_params` must include every
+declared param. `trigger_key` is a "Sent when..." sentence.
+
+Hosts that have not run Notifications migration `20261203010000` still need
+it before boot. It deletes notification, delivery, and reply rows.
+Preference rows and push installation rows stay.
 
 ## Device registration
 
@@ -218,9 +227,9 @@ gem "recording_studio_trashable", "~> 1.3",
     github: "bowerbird-app/RecordingStudio_trashable",
     tag: "v1.3.0",
     require: false
-gem "recording_studio_notifications", "~> 0.23",
+gem "recording_studio_notifications", "~> 0.25",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.23.0"
+    tag: "v0.25.0"
 gem "recording_studio_api", "~> 1.21",
     github: "bowerbird-app/RecordingStudio_api",
     tag: "v1.21.2",

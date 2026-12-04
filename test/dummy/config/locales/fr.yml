@@ -148,24 +148,13 @@ fr:
         push_demo:
           label: Démo push
       push_demo:
-        coral:
-          title: Ping icône corail
-          body: La bannière devrait afficher la miniature corail.
-        teal:
-          title: Ping icône sarcelle
-          body: La bannière devrait afficher la miniature sarcelle.
-        default:
-          title: Ping de test
-          body: Envoyé avec vos réglages. La boîte de réception, l’e-mail et le push suivent ce que vous avez activé.
-        ping:
-          title: "%{label}"
-          body: Contrôle de la boîte de réception
-        detail:
-          title: Ping de détail
-          body: Ouvrez-moi depuis un clic sur la notification.
-        private:
-          title: Ping privé
-          body: Pas pour vous.
+        title: "%{label}"
+        body: Envoyé avec vos réglages. La boîte de réception, l’e-mail et le push suivent ce que vous avez activé.
+        trigger: Envoyé quand vous essayez un push depuis la page d’accueil.
+        labels:
+          coral: Ping icône corail
+          teal: Ping icône sarcelle
+          default: Ping de test
     theme:
       label: Thème
       group: Thème

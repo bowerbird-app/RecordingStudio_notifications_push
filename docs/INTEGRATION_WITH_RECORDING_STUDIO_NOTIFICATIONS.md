@@ -29,8 +29,10 @@ rollup channel.
 
 ## Delivery flow
 
-1. Host calls `RecordingStudioNotifications.notify(...)` with `title_key:`,
-   `body_key:`, and `params:`, and with `:push` selected.
+1. Host calls `RecordingStudioNotifications.notify(...)` for a registered
+   type, passes that type's declared `params`, and selects `:push`. The
+   registration supplies `title_key` and `body_key`. `notify` rejects those
+   keys.
 2. Parent creates a delivery row and invokes the registered adapter.
 3. `FcmAdapter#deliver` renders inside
    `RecordingStudioNotifications.with_recipient_locale(notification.recipient)`,
@@ -96,6 +98,6 @@ Installations JSON: `POST/DELETE /notifications/push/installations`
 
 Customer-facing devices copy, flashes, Stimulus strings, and default payloads
 this gem generates use Rails I18n under
-`recording_studio.notifications_push.*`. The engine ships English only. Stored
-notification titles/bodies stay as written. See the README Internationalization
-section.
+`recording_studio.notifications_push.*`. The engine ships English only.
+Notification rows store the type's title and body keys. Push renders those
+keys in the recipient's locale. See the README Internationalization section.

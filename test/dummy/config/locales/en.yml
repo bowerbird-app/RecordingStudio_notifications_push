@@ -24,24 +24,13 @@ en:
         push_demo:
           label: Push demo
       push_demo:
-        coral:
-          title: Coral icon ping
-          body: OS banner should show the coral thumbnail.
-        teal:
-          title: Teal icon ping
-          body: OS banner should show the teal thumbnail.
-        default:
-          title: Test ping
-          body: Sent with your notification settings. Inbox, email, and push follow what you enabled.
-        ping:
-          title: "%{label}"
-          body: Inbox scope check
-        detail:
-          title: Demo detail ping
-          body: Open me from a push click.
-        private:
-          title: Private ping
-          body: Not yours.
+        title: "%{label}"
+        body: Sent with your notification settings. Inbox, email, and push follow what you enabled.
+        trigger: Sent when you try a push from the home page.
+        labels:
+          coral: Coral icon ping
+          teal: Teal icon ping
+          default: Test ping
     theme:
       label: Theme
       group: Theme
