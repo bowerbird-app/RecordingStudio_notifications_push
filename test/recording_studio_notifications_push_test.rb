@@ -40,6 +40,7 @@ class RecordingStudioNotificationsPushTest < Minitest::Test
     assert_equal Gem::Requirement.new(">= 0.23.0", "< 2.0"), dependency.requirement
     refute dependency.requirement.satisfied_by?(Gem::Version.new("0.22.9"))
     assert dependency.requirement.satisfied_by?(Gem::Version.new("0.23.0"))
+    assert dependency.requirement.satisfied_by?(Gem::Version.new("0.25.0"))
     assert dependency.requirement.satisfied_by?(Gem::Version.new("1.0.0"))
     refute dependency.requirement.satisfied_by?(Gem::Version.new("2.0.0"))
   end
@@ -89,7 +90,7 @@ class RecordingStudioNotificationsPushTest < Minitest::Test
       "recording_studio_admin" => "~> 2.20",
       "recording_studio_logs" => "~> 0.9",
       "recording_studio_metrics" => "~> 0.10",
-      "recording_studio_notifications" => "~> 0.23",
+      "recording_studio_notifications" => "~> 0.25",
       "recording_studio_pwa" => "~> 0.10",
       "recording_studio_trashable" => "~> 1.3",
       "recording_studio_api" => "~> 1.21",
@@ -105,8 +106,8 @@ class RecordingStudioNotificationsPushTest < Minitest::Test
     assert_includes dummy, 'gem "recording_studio_root_switchable", "~> 0.17"'
     assert_includes root, 'gem "view_component", "4.20.0"'
     assert_includes dummy, 'gem "view_component", "4.20.0"'
-    assert_includes root, 'tag: "v0.23.0"'
-    assert_includes dummy, 'tag: "v0.23.0"'
+    assert_includes root, 'tag: "v0.25.0"'
+    assert_includes dummy, 'tag: "v0.25.0"'
     assert_includes root, 'tag: "v0.5.3"'
     assert_includes dummy, 'tag: "v0.5.4"'
     assert_includes dummy, 'tag: "v0.3.0"'

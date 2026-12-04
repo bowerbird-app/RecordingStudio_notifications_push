@@ -3,11 +3,11 @@ source "https://rubygems.org"
 # Use the recording_studio_notifications_push engine
 gem "recording_studio_notifications_push", path: "../.."
 
-gem "recording_studio_notifications", "~> 0.23",
+gem "recording_studio_notifications", "~> 0.25",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.23.0"
+    tag: "v0.25.0"
 
-# Notifications 0.23.0 depends on Recording Studio API (not on RubyGems).
+# Notifications depends on Recording Studio API (not on RubyGems).
 # API needs Moveable and Icons.
 # require: false keeps the API engine off this dummy. Loading it also loads
 # Admin, and the devices metrics tests cover the path where Admin is absent.
@@ -110,7 +110,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

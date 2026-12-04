@@ -1,5 +1,21 @@
 # Migration notes
 
+## 0.12.1
+
+### Host app steps
+
+1. Bump to `0.12.1`. This gem adds no migration. Device tokens, retry, and who
+   receives a push stay the same.
+2. The runtime dependency stays `recording_studio_notifications`
+   `>= 0.23.0`, `< 2.0`. This gem's adapter does not call `register` or
+   `notify`.
+3. When you install Notifications `0.25.0`, move `title_key`, `body_key`,
+   and `trigger_key` onto `register`. Declare `params` (an empty array is
+   valid) and `sample_params` that cover every param. Delete `title_key:`
+   and `body_key:` from `notify`, `notify_each`, and `notify_fan_out`.
+   Delete `config.strict_registration` if you set it. Notifications `0.25.0`
+   has no migration for that change.
+
 ## 0.12.0
 
 ### Host app steps

@@ -133,8 +133,6 @@ class HomeTestNotificationTest < ActionDispatch::IntegrationTest
     RecordingStudioNotifications.notify(
       notification_type: :push_demo,
       recipient: @user,
-      title_key: "dummy.notifications.push_demo.ping.title",
-      body_key: "dummy.notifications.push_demo.ping.body",
       params: { label: label },
       actor: @user,
       root_recording: root_recording

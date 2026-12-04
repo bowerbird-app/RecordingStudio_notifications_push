@@ -29,6 +29,9 @@ class DocsInstallPageTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'mount RecordingStudioNotificationsPush::Engine'
     assert_includes response.body, "pwa_service_worker"
     assert_includes response.body, "FIREBASE_SERVICE_ACCOUNT_JSON"
+    assert_includes response.body, "title_key:"
+    assert_includes response.body, "trigger_key:"
+    assert_includes response.body, "sample_params:"
     assert_includes response.body, "/notifications/push/devices"
   end
 end

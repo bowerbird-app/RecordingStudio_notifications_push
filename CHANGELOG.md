@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.12.1
+
+### Changed
+
+- Development and dummy apps pin notifications `v0.25.0` (`~> 0.25`).
+- The dummy registers `:push_demo` with `title_key`, `body_key`,
+  `trigger_key`, `params: [:label]`, and a covering `sample_params`.
+  Demo sends pass `params: { label: ... }` and do not pass title or body keys.
+- English and French dummy strings include the trigger sentence. French stays
+  in the dummy. This gem still ships English only.
+- The dummy pins `image_processing` `~> 2.0` and `rack` 3.2.9. Bundler Audit
+  rejects `image_processing` 1.14.0 and `rack` 3.2.8.
+
+### Upgrade notes
+
+- Bump to `0.12.1`. No migration in this gem. Device tokens, who is notified,
+  invalid-token handling, and retry behavior stay the same.
+- The gemspec stays `recording_studio_notifications` `>= 0.23.0`, `< 2.0`.
+  This library does not call `register` or `notify`.
+- Hosts that install Notifications `0.25.0` put `title_key`, `body_key`,
+  `trigger_key`, `params`, and `sample_params` on `register`, and remove
+  `title_key:` and `body_key:` from `notify`, `notify_each`, and
+  `notify_fan_out`. That gem has no migration for this change.
+
 ## 0.12.0
 
 ### Breaking

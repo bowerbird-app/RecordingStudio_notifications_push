@@ -72,6 +72,11 @@
       RecordingStudioNotifications.register_notification_type(
         :page_comment,
         label_key: "notifications.types.page_comment.label",
+        title_key: "notifications.page_comment.title",
+        body_key: "notifications.page_comment.body",
+        trigger_key: "notifications.page_comment.trigger",
+        params: %i[name],
+        sample_params: { name: "Ada" },
         default_channels: %i[in_app push],
         available_channels: %i[in_app email push]
       )
