@@ -1,6 +1,7 @@
 <%# Push handlers for the host service worker composition seam.
     FCM sends data-only web payloads; this partial owns native Chrome
-    notifications via registration.showNotification (OS banner, not in-page UI). %>
+    notifications via registration.showNotification (OS banner, not in-page UI).
+    The fallback title is raw JSON. HTML-escaped quotes break the script. %>
 self.addEventListener("push", (event) => {
   let payload = {};
   try {
@@ -14,7 +15,7 @@ self.addEventListener("push", (event) => {
   }
 
   const data = payload.data || payload;
-  const title = data.title || payload.notification?.title || <%= RecordingStudioNotificationsPush::Copy.t("payloads.fallback_title").to_json %>;
+  const title = data.title || payload.notification?.title || <%== RecordingStudioNotificationsPush::Copy.t("payloads.fallback_title").to_json %>;
   const body = data.body || payload.notification?.body || "";
   const url = data.url || payload.fcmOptions?.link || payload.notification?.click_action || "/";
   const icon = absoluteAssetUrl(data.icon || payload.notification?.icon || "/icon.png");

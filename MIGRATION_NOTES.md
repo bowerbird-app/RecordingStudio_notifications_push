@@ -1,5 +1,15 @@
 # Migration notes
 
+## 0.12.2
+
+### Host app steps
+
+1. Bump to `0.12.2`. No migration. Device tokens, retry, and who receives a
+   push stay the same.
+2. Deploy so the host service worker is served from this version. The push
+   extension embeds the fallback title as a JavaScript string. Browsers can
+   install the worker and show the OS banner.
+
 ## 0.12.1
 
 ### Host app steps

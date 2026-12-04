@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.12.2
+
+### Fixed
+
+- The push service-worker partial writes the fallback title with raw JSON
+  (`<%==` and `to_json`). `<%=` was HTML-escaping that string into
+  `&quot;Notification&quot;`, so the worker failed to parse and never
+  installed.
+
+### Upgrade notes
+
+- Bump to `0.12.2`. No migration. Device tokens, retry, and who receives a
+  push stay the same. Deploy so the host service worker is served from this
+  version. Browsers can install it and show the OS banner.
+
 ## 0.12.1
 
 ### Changed

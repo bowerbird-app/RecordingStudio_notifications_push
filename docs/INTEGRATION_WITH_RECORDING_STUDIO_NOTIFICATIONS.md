@@ -72,7 +72,9 @@ RecordingStudioPwa.register_service_worker_extension(
 ```
 
 The partial adds `push` and `notificationclick` handlers that call
-`showNotification` from the payload (with `/icon.png` by default).
+`showNotification` from the payload (with `/icon.png` by default). When the
+payload has no title, the worker uses `payloads.fallback_title` as a JSON
+string literal.
 
 Pass a custom thumbnail with notification metadata:
 
