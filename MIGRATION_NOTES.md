@@ -1,5 +1,17 @@
 # Migration notes
 
+## 0.12.4
+
+### Host app steps
+
+1. Bump to `0.12.4`. No migration. Device tokens, retry, and who receives a
+   push stay the same.
+2. Redeploy so the connected devices page uses a single title and page nav.
+   Hosts that already use Recording Studio Default Layout pick this up.
+   Hosts with a custom layout should render `content_for(:title)` /
+   `content_for(:subtitle)` and `flat_pack_page_nav_tag` the way Default
+   Layout does.
+
 ## 0.12.3
 
 ### Host app steps
