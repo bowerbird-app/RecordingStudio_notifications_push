@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The connected devices screen sets `content_for(:title)` and
+  `content_for(:subtitle)` for `recording_studio_layout` and no longer
+  renders a second `PageTitle`. Connected devices appears once. The
+  subtitle still shows.
+- The same screen registers `flat_pack_page_nav` (back and home) when
+  Flatpack page nav is available. Back prefers the host `settings_path`,
+  then notifications settings, then the host root.
+
+### Upgrade notes
+
+- No version bump in this change. No migration. Hosts that already use
+  Recording Studio Default Layout pick up the single title and back
+  control. Hosts with a custom layout should render `content_for(:title)`
+  / `content_for(:subtitle)` and `flat_pack_page_nav_tag` the way Default
+  Layout does.
+
 ## 0.12.3
 
 ### Fixed

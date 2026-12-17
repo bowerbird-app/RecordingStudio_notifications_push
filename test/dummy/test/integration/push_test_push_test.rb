@@ -25,8 +25,9 @@ class PushTestPushTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_includes response.body, "flat-pack-sidebar-layout"
-    refute_includes response.body, "flat-pack-page-nav"
-    assert_equal 1, response.body.scan(/<h1[\s>]/).length
+    assert_includes response.body, "flat-pack-page-nav"
+    assert_select "h1", text: /Connected devices/, count: 1
+    assert_select "nav.flat-pack-page-nav a[href='/notifications/settings']"
     assert_includes response.body, "Connected devices"
     assert_includes response.body, "Your connected devices that can receive notifications"
     refute_includes response.body, "Browsers and phones that get push alerts"

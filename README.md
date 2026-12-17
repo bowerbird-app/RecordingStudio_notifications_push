@@ -168,9 +168,12 @@ Preference rows and push installation rows stay.
 ## Device registration
 
 Authenticated users visit `/notifications/push/devices` to enable the current
-browser. The screen is titled Connected devices. It uses
+browser. The screen is titled Connected devices. Title and subtitle go to the
+layout through `content_for`, matching Notifications settings. It uses
 `recording_studio_layout` (this gem's `configuration.layout`, then Recording
-Studio's layout, then Default Layout). When Firebase web config is missing,
+Studio's layout, then Default Layout). When Flatpack page nav is available,
+the screen registers back (host settings, then notification settings, then
+home) and a home close. When Firebase web config is missing,
 the page shows a warning Alert and keeps Manage notifications. It does not
 accept a pasted installation id. It does not send a test push from the page.
 When Firebase is ready, the Stimulus controller reads web config from the

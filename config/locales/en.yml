@@ -14,6 +14,9 @@ en:
         status_idle: Quiet for now.
         unconfigured_title: Firebase is not configured yet
         unconfigured_body: Set the FIREBASE_* environment variables to enable real browser registration.
+      navigation:
+        back: Back
+        home: Home
       flashes:
         removed: That device will stay quiet now.
         not_found: We could not find that device.

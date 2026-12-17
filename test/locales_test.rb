@@ -27,6 +27,8 @@ class LocalesTest < Minitest::Test
       assert_equal "Enable on this browser", Copy.t("devices.enable_browser")
       assert_equal "Enable on this device", Copy.t("devices.enable_device")
       assert_equal "Manage notifications", Copy.t("devices.manage")
+      assert_equal "Back", Copy.t("navigation.back")
+      assert_equal "Home", Copy.t("navigation.home")
       assert_equal "Quiet for now.", Copy.t("devices.status_idle")
       assert_equal "That device will stay quiet now.", Copy.t("flashes.removed")
       assert_equal "We could not find that device.", Copy.t("flashes.not_found")

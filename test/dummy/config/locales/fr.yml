@@ -72,6 +72,9 @@ fr:
         status_idle: Rien pour le moment.
         unconfigured_title: Firebase n’est pas encore configuré
         unconfigured_body: Définissez les variables d’environnement FIREBASE_* pour activer l’inscription du navigateur.
+      navigation:
+        back: Retour
+        home: Accueil
       flashes:
         removed: Cet appareil restera silencieux.
         not_found: Impossible de trouver cet appareil.
