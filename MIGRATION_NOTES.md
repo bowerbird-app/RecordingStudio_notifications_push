@@ -1,5 +1,16 @@
 # Migration notes
 
+## 0.12.5
+
+### Host app steps
+
+1. Bump to `0.12.5`. No migration. Device tokens, retry, and who receives a
+   push stay the same.
+2. Redeploy so the connected devices page registers back without a close
+   button. Hosts that override the devices show view should register
+   `flat_pack_page_nav` with `nav.with_back` only if they want the same
+   chrome. `devices_home_href` still exists for hosts that call it.
+
 ## 0.12.4
 
 ### Host app steps

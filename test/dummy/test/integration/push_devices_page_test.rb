@@ -26,7 +26,9 @@ class PushDevicesPageTest < ActionDispatch::IntegrationTest
     refute_includes response.body, "Push Notifications"
     assert_includes response.body, "<title>Connected devices</title>"
     assert_select "nav.flat-pack-page-nav a[href='/notifications/settings']"
-    assert_select "nav.flat-pack-page-nav a[href='/']"
+    assert_select "nav.flat-pack-page-nav a[aria-label='Close']", count: 0
+    assert_select "nav.flat-pack-page-nav a[href='/']", count: 0
+    refute_includes css_select("nav.flat-pack-page-nav").to_s, "x-mark"
     assert_includes response.body, "navigator.serviceWorker"
     assert_includes response.body, "/service-worker.js"
     refute_includes response.body, "PWA service worker route is not mounted"
@@ -127,5 +129,21 @@ class PushDevicesPageTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "/manifest.json"
     assert_includes response.body, "RecordingStudioPwa.serviceWorkerReady"
     assert_includes response.body, 'register("/service-worker.js")'
+  end
+
+  test "return_to does not re-introduce a devices page close button" do
+    user = User.find_or_create_by!(email: "push-return-to-test@example.com") do |record|
+      record.password = "Password123!"
+      record.password_confirmation = "Password123!"
+    end
+    sign_in user
+
+    get "/notifications/push/devices?return_to=%2F"
+
+    assert_response :success
+    assert_select "nav.flat-pack-page-nav a[href='/notifications/settings']"
+    assert_select "nav.flat-pack-page-nav a[aria-label='Close']", count: 0
+    assert_select "nav.flat-pack-page-nav a[href='/']", count: 0
+    refute_includes css_select("nav.flat-pack-page-nav").to_s, "x-mark"
   end
 end

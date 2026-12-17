@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.12.5
+
+### Fixed
+
+- The connected devices screen registers page nav with back only. It no
+  longer registers a close/home control, so the × does not appear.
+
+### Upgrade notes
+
+- Bump to `0.12.5`. No migration. Device tokens, retry, and who receives a
+  push stay the same. Redeploy so `/devices` shows back without close.
+  `devices_home_href` is unchanged for hosts that still call it.
+
 ## 0.12.4
 
 ### Fixed
