@@ -2,14 +2,9 @@
   devices_page_heading :title, push_t("devices.title")
   devices_page_heading :subtitle, push_t("devices.subtitle")
   if respond_to?(:flat_pack_page_nav)
-    flat_pack_page_nav(
-      round: true,
-      style: :default,
-      back_href: devices_back_href,
-      back_tooltip: push_t("navigation.back"),
-      anchor_href: devices_home_href,
-      anchor_tooltip: push_t("navigation.home")
-    )
+    flat_pack_page_nav(round: true, style: :default) do |nav|
+      nav.with_back(href: devices_back_href, tooltip: push_t("navigation.back"))
+    end
   end
   installations_payload = @installations.map { |installation|
     {
