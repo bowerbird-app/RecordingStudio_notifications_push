@@ -53,6 +53,7 @@
       <%= secondary_actions %>
     <% end %>
     <%= render FlatPack::Text::Component.new(
+      text: push_t("devices.status_idle"),
       size: :sm,
       style: :muted,
       class: "hidden",

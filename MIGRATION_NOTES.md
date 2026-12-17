@@ -1,5 +1,15 @@
 # Migration notes
 
+## 0.12.3
+
+### Host app steps
+
+1. Bump to `0.12.3`. No migration. Device tokens, retry, and who receives a
+   push stay the same.
+2. Redeploy so the connected devices page can render when Firebase web config
+   and a VAPID public key are set. Hosts that override the devices show view
+   must pass non-blank `text:` to `FlatPack::Text::Component`.
+
 ## 0.12.2
 
 ### Host app steps
