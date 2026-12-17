@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.4
 
 ### Fixed
 
@@ -14,11 +14,11 @@
 
 ### Upgrade notes
 
-- No version bump in this change. No migration. Hosts that already use
-  Recording Studio Default Layout pick up the single title and back
-  control. Hosts with a custom layout should render `content_for(:title)`
-  / `content_for(:subtitle)` and `flat_pack_page_nav_tag` the way Default
-  Layout does.
+- Bump to `0.12.4`. No migration. Device tokens, retry, and who receives a
+  push stay the same. Hosts that already use Recording Studio Default Layout
+  pick up the single title and back control. Hosts with a custom layout
+  should render `content_for(:title)` / `content_for(:subtitle)` and
+  `flat_pack_page_nav_tag` the way Default Layout does.
 
 ## 0.12.3
 
