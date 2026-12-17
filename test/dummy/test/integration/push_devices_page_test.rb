@@ -82,6 +82,34 @@ class PushDevicesPageTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "configured devices page renders the hidden status target" do
+    user = User.find_or_create_by!(email: "push-firebase-ready-test@example.com") do |record|
+      record.password = "Password123!"
+      record.password_confirmation = "Password123!"
+    end
+    sign_in user
+
+    config = RecordingStudioNotificationsPush.configuration
+    web = {
+      apiKey: "test-api-key",
+      appId: "1:1:web:test",
+      projectId: "demo-project",
+      messagingSenderId: "1"
+    }
+
+    config.stub(:firebase_web_config, web) do
+      config.stub(:vapid_public_key, "test-vapid-public-key") do
+        get "/notifications/push/devices"
+      end
+    end
+
+    assert_response :success
+    assert_includes response.body, 'data-recording-studio-notifications-push--push-devices-target="status"'
+    assert_includes response.body, "Quiet for now."
+    assert_includes response.body, "Enable on this browser"
+    refute_includes response.body, "Firebase is not configured yet"
+  end
+
   test "rendered head registers the service worker and the manifest" do
     user = User.find_or_create_by!(email: "push-head-test@example.com") do |record|
       record.password = "Password123!"

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.12.3
+
+### Fixed
+
+- The connected devices page no longer raises `ArgumentError: text is required`
+  when Firebase web config and a VAPID public key are present. The hidden
+  Stimulus `status` target is a Flatpack `Text` component, which requires
+  non-blank `text`. It now ships `devices.status_idle` and stays `hidden`
+  until the controller writes a status.
+
+### Upgrade notes
+
+- Bump to `0.12.3`. No migration. Device tokens, retry, and who receives a
+  push stay the same. Redeploy so `/devices` can render when Firebase is
+  configured.
+
 ## 0.12.2
 
 ### Fixed

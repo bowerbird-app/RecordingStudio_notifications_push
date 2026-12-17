@@ -11,6 +11,7 @@ en:
         remove_confirm: Stop push alerts on this device?
         current: this device
         last_seen: "Last seen %{time} ago"
+        status_idle: Quiet for now.
         unconfigured_title: Firebase is not configured yet
         unconfigured_body: Set the FIREBASE_* environment variables to enable real browser registration.
       flashes:

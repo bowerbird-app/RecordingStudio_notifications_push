@@ -69,6 +69,7 @@ fr:
         remove_confirm: Arrêter les alertes push sur cet appareil ?
         current: cet appareil
         last_seen: "Vu il y a %{time}"
+        status_idle: Rien pour le moment.
         unconfigured_title: Firebase n’est pas encore configuré
         unconfigured_body: Définissez les variables d’environnement FIREBASE_* pour activer l’inscription du navigateur.
       flashes:
