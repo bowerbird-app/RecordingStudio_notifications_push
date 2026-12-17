@@ -18,12 +18,15 @@ class PushDevicesPageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes response.body, "flat-pack-sidebar-layout"
     refute_includes response.body, 'data-recording-studio-default-layout="true"'
-    refute_includes response.body, "flat-pack-page-nav"
-    assert_equal 1, response.body.scan(/<h1[\s>]/).length
+    assert_includes response.body, "flat-pack-page-nav"
+    assert_select "h1", text: /Connected devices/, count: 1
     refute_includes response.body, "recording_studio_notifications_push/blank"
     assert_includes response.body, "Connected devices"
+    assert_includes response.body, "Your connected devices that can receive notifications"
     refute_includes response.body, "Push Notifications"
     assert_includes response.body, "<title>Connected devices</title>"
+    assert_select "nav.flat-pack-page-nav a[href='/notifications/settings']"
+    assert_select "nav.flat-pack-page-nav a[href='/']"
     assert_includes response.body, "navigator.serviceWorker"
     assert_includes response.body, "/service-worker.js"
     refute_includes response.body, "PWA service worker route is not mounted"

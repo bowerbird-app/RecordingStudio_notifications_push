@@ -1,5 +1,16 @@
 <%
-  content_for(:title, push_t("devices.title"))
+  devices_page_heading :title, push_t("devices.title")
+  devices_page_heading :subtitle, push_t("devices.subtitle")
+  if respond_to?(:flat_pack_page_nav)
+    flat_pack_page_nav(
+      round: true,
+      style: :default,
+      back_href: devices_back_href,
+      back_tooltip: push_t("navigation.back"),
+      anchor_href: devices_home_href,
+      anchor_tooltip: push_t("navigation.home")
+    )
+  end
   installations_payload = @installations.map { |installation|
     {
       id: installation.id,
@@ -33,12 +44,6 @@
         end
       }
     ) do %>
-  <%= render FlatPack::PageTitle::Component.new(
-    title: push_t("devices.title"),
-    subtitle: push_t("devices.subtitle"),
-    variant: :h1
-  ) %>
-
   <% if @firebase_ready %>
     <%= render FlatPack::Cluster::Component.new(gap: :sm, align: :center) do %>
       <div data-recording-studio-notifications-push--push-devices-target="enablePanel">
