@@ -23,9 +23,18 @@ RecordingStudioNotificationsPush.register!
 # => RecordingStudioNotifications.register_channel(:push, adapter)
 ```
 
-The adapter implements `#deliver(notification:, delivery:)` only. It does **not**
-implement `#deliver_rollup`. Types that defer rollups must not list `:push` as a
-rollup channel.
+The adapter implements `#deliver(notification:, delivery:)` and
+`#deliver_rollup(notifications:, deliveries:, rollup_key:, cadence:,
+period_starts_at:, period_ends_at:, idempotency_key: nil)`.
+
+`#deliver_rollup` raises `ArgumentError` when the group is empty, the
+delivery list does not match, or the items span more than one recipient or
+notification type. A group of one calls `#deliver` with that notification's
+own title, body, url, and data. A group of two or more sends one summary
+push to the recipient's active installations. The summary copy is
+`payloads.rollup_title` and `payloads.rollup_body`. The click URL is the
+mounted Notifications inbox. When no host is configured, `data.url` stays
+the relative inbox path and `fcmOptions.link` is omitted.
 
 ## Delivery flow
 
@@ -48,6 +57,10 @@ rollup channel.
 7. Delivery succeeds when **at least one** installation send succeeds.
 8. If no installations exist, or every send fails, the adapter raises
    `DeliveryError`.
+9. Grouped delivery uses the same installation loop, token cleanup, and
+   success rule. Notifications retries a failed rollup with no attempt
+   limit. After every installation is disabled, later retries raise
+   `DeliveryError` because no active installation remains.
 
 Web payloads are **data-only** (title, body, and url in `data`). The PWA
 service-worker extension always calls `registration.showNotification` for

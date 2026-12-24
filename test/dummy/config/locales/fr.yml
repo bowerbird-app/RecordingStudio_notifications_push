@@ -100,6 +100,12 @@ fr:
         fallback_title: Notification
         test_title: Test push
         test_body: Si vous lisez ceci, ce navigateur peut afficher les notifications push.
+        rollup_title:
+          one: 1 notification
+          other: "%{count} notifications"
+        rollup_body:
+          one: Ouvrez votre boîte de réception pour la lire.
+          other: Ouvrez votre boîte de réception pour les lire.
       js:
         enable_browser: Activer sur ce navigateur
         enable_device: Activer sur cet appareil

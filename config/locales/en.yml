@@ -42,6 +42,12 @@ en:
         fallback_title: Notification
         test_title: Push test
         test_body: If you can read this, this browser can show push.
+        rollup_title:
+          one: 1 notification
+          other: "%{count} notifications"
+        rollup_body:
+          one: Open your inbox to read it.
+          other: Open your inbox to read them.
       js:
         enable_browser: Enable on this browser
         enable_device: Enable on this device
