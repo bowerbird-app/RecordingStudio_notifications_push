@@ -3,9 +3,9 @@ source "https://rubygems.org"
 # Use the recording_studio_notifications_push engine
 gem "recording_studio_notifications_push", path: "../.."
 
-gem "recording_studio_notifications", "~> 0.25",
+gem "recording_studio_notifications", "~> 0.32",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.25.0"
+    tag: "v0.32.2"
 
 # Notifications depends on Recording Studio API (not on RubyGems).
 # API needs Moveable and Icons.
@@ -89,7 +89,7 @@ gem "recording_studio_internationalization",
     tag: "v0.3.0"
 
 # FlatPack UI component library [https://github.com/bowerbird-app/flatpack]
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.33"
 gem "view_component", "4.20.0"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem

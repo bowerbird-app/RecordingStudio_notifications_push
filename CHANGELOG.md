@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.13.0
+
+### Added
+
+- `FcmAdapter#deliver_rollup` matches the Notifications grouped-delivery
+  contract. A group of one uses `#deliver`. A group of two or more sends
+  one summary push to the recipient's active installations. The summary
+  opens the mounted Notifications inbox.
+
+### Changed
+
+- Development and dummy apps pin notifications `v0.32.2` (`~> 0.32`) and
+  FlatPack `v0.2.33`. Notifications `0.32.2` requires FlatPack `>= 0.2.33`.
+- The dummy copies Notifications inbox indexes so the dummy schema matches
+  Notifications `0.32.2`.
+- Dummy lockfile bumps `addressable`, `bootsnap`, `kamal`, and `rubyzip`
+  so Bundler Audit stays clean.
+
+### Upgrade notes
+
+- Bump to `0.13.0`. No migration. Notifications' channel contract is
+  unchanged. Hosts that enable rollups, including Featured In, need this
+  pin so `:push` can stay on a grouped type.
+- Gemspec still allows `recording_studio_notifications` `>= 0.23.0`, `< 2.0`.
+  Grouped delivery needs a Notifications release whose adapter calls
+  `deliver_rollup`.
+- A crash after FCM accepts the summary and before Notifications marks the
+  group delivered can send the same summary again. This gem does not add a
+  send-log table.
+- If every installation fails or is disabled, the adapter raises
+  `DeliveryError`. Notifications retries that rollup with no attempt limit.
+
 ## 0.12.5
 
 ### Fixed

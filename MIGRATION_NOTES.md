@@ -1,5 +1,18 @@
 # Migration notes
 
+## 0.13.0
+
+### Host app steps
+
+1. Bump to `0.13.0`. No migration. Notifications' channel contract is
+   unchanged.
+2. Hosts that enable grouped delivery, including Featured In, need this pin
+   so `:push` can stay on a grouped type. A group of one still uses the
+   single-send path. A group of two or more sends one summary push that
+   opens the Notifications inbox.
+3. If every installation fails or is disabled, the adapter raises
+   `DeliveryError`. Notifications retries that rollup with no attempt limit.
+
 ## 0.12.5
 
 ### Host app steps

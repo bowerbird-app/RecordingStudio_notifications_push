@@ -16,7 +16,9 @@ background delivery, retries, and delivery status. This gem:
   Default Layout when the host does not set a layout. A PWA service-worker
   extension is registered when that gem is present.
 
-This channel does **not** implement rollups / `deliver_rollup`.
+This channel implements grouped delivery through `FcmAdapter#deliver_rollup`.
+A group of one uses the same single-send path as `#deliver`. A group of two
+or more sends one summary push that opens the Notifications inbox.
 
 ## Installation
 
@@ -208,6 +210,10 @@ from `delivery_payload_for`. A blank title uses
 locale. When `recipient.locale` is missing from `I18n.available_locales`,
 the locale is `I18n.default_locale`.
 
+`FcmAdapter#deliver_rollup` uses the same locale helper. A group of two or
+more uses `payloads.rollup_title` and `payloads.rollup_body`, which
+pluralize on `%{count}`.
+
 Device labels you store stay as written. Browser labels generated from a
 user agent follow the locale of that request.
 
@@ -230,9 +236,9 @@ gem "recording_studio_trashable", "~> 1.3",
     github: "bowerbird-app/RecordingStudio_trashable",
     tag: "v1.3.0",
     require: false
-gem "recording_studio_notifications", "~> 0.25",
+gem "recording_studio_notifications", "~> 0.32",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.25.0"
+    tag: "v0.32.2"
 gem "recording_studio_api", "~> 1.21",
     github: "bowerbird-app/RecordingStudio_api",
     tag: "v1.21.2",
@@ -252,7 +258,7 @@ gem "recording_studio_pwa", "~> 0.10",
     github: "bowerbird-app/RecordingStudio_PWA",
     tag: "v0.10.0"
 gem "recording_studio_metrics", "~> 0.10", github: "bowerbird-app/RecordingStudio_metrics", tag: "v0.10.0"
-gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.0"
+gem "flat_pack", "~> 0.2", github: "bowerbird-app/flatpack", tag: "v0.2.33"
 ```
 
 ## Operations metrics
