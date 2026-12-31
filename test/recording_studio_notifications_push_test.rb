@@ -85,38 +85,42 @@ class RecordingStudioNotificationsPushTest < Minitest::Test
     dummy = File.read(File.expand_path("dummy/Gemfile", __dir__))
 
     {
-      "recording_studio" => "~> 7.8",
-      "flat_pack" => "~> 0.2",
-      "recording_studio_accessible" => "~> 0.58",
-      "recording_studio_admin" => "~> 2.20",
-      "recording_studio_logs" => "~> 0.9",
-      "recording_studio_metrics" => "~> 0.10",
-      "recording_studio_notifications" => "~> 0.32",
-      "recording_studio_pwa" => "~> 0.10",
-      "recording_studio_trashable" => "~> 1.3",
-      "recording_studio_api" => "~> 1.21",
-      "recording_studio_moveable" => "~> 6.1",
-      "recording_studio_icons" => "~> 0.5"
+      "recording_studio" => "~> 7.17",
+      "flat_pack" => "~> 0.5",
+      "recording_studio_accessible" => "~> 0.71",
+      "recording_studio_admin" => "~> 2.35",
+      "recording_studio_logs" => "~> 0.10",
+      "recording_studio_metrics" => "~> 0.12",
+      "recording_studio_notifications" => "~> 0.33",
+      "recording_studio_pwa" => "~> 0.14",
+      "recording_studio_trashable" => "~> 1.4",
+      "recording_studio_api" => "~> 1.34",
+      "recording_studio_moveable" => "~> 6.2",
+      "recording_studio_icons" => "~> 0.6",
+      "recording_studio_orderable" => "~> 0.13"
     }.each do |name, requirement|
       line = %(gem "#{name}", "#{requirement}")
       assert_includes root, line, line
       assert_includes dummy, line, line
     end
 
-    assert_includes dummy, 'gem "recording_studio_cache", "~> 0.8"'
-    assert_includes dummy, 'gem "recording_studio_root_switchable", "~> 0.17"'
+    assert_includes dummy, 'gem "recording_studio_cache", "~> 0.11"'
+    assert_includes dummy, 'gem "recording_studio_root_switchable", "~> 0.23"'
     assert_includes root, 'gem "view_component", "4.20.0"'
     assert_includes dummy, 'gem "view_component", "4.20.0"'
-    assert_includes root, 'tag: "v0.32.2"'
-    assert_includes dummy, 'tag: "v0.32.2"'
-    assert_includes root, 'tag: "v0.2.33"'
-    assert_includes dummy, 'tag: "v0.2.33"'
-    assert_includes root, 'tag: "v0.5.3"'
-    assert_includes dummy, 'tag: "v0.5.4"'
-    assert_includes dummy, 'tag: "v0.3.0"'
+    assert_includes root, 'tag: "v0.33.0"'
+    assert_includes dummy, 'tag: "v0.33.0"'
+    assert_includes root, 'tag: "v0.5.42"'
+    assert_includes dummy, 'tag: "v0.5.42"'
+    assert_includes root, 'tag: "v0.9.0"'
+    assert_includes dummy, 'tag: "v0.9.0"'
+    assert_includes dummy, 'tag: "v0.4.0"'
+    assert_includes root, 'gem "recording_studio_notifications_email", "~> 0.9"'
+    assert_includes dummy, 'gem "recording_studio_notifications_email", "~> 0.9"'
+    assert_includes dummy, 'gem "recording_studio_internationalization", "~> 0.4"'
 
     admin = Bundler.definition.dependencies.find { |item| item.name == "recording_studio_admin" }
-    assert_equal Gem::Requirement.new("~> 2.20"), admin.requirement
+    assert_equal Gem::Requirement.new("~> 2.35"), admin.requirement
   end
 
   def test_dummy_importmap_does_not_pin_flat_pack_heroicons
