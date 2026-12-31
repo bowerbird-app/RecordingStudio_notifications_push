@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.14.0
+
+### Changed
+
+- Development and dummy apps pin Recording Studio `v7.17.0` (`~> 7.17`),
+  FlatPack `v0.5.42` (`~> 0.5`), Accessible `v0.71.0` (`~> 0.71`),
+  Admin `v2.35.0` (`~> 2.35`), Logs `v0.10.0` (`~> 0.10`),
+  Metrics `v0.12.0` (`~> 0.12`), notifications `v0.33.0` (`~> 0.33`),
+  PWA `v0.14.0` (`~> 0.14`), Trashable `v1.4.0` (`~> 1.4`),
+  API `v1.34.0` (`~> 1.34`), Moveable `v6.2.0` (`~> 6.2`),
+  Icons `v0.6.0` (`~> 0.6`), and Orderable `v0.13.0` (`~> 0.13`).
+  Notifications email stays on the Level 5 sibling tag `v0.9.0` (`~> 0.9`).
+  Dummy also pins Cache `v0.11.0` (`~> 0.11`), Root Switchable
+  `v0.23.0` (`~> 0.23`), and Internationalization `v0.4.0` (`~> 0.4`).
+- These pins are development and test dependencies. Runtime gemspec floors
+  are unchanged: `flat_pack >= 0.1.0, < 2.0`, `rails >= 8.1.0, < 9.0`,
+  `recording_studio >= 7.3.0, < 8.0`, `recording_studio_metrics >= 0.9.0, < 2.0`,
+  and `recording_studio_notifications >= 0.23.0, < 2.0`.
+
+### Upgrade notes
+
+- Bump to `0.14.0`. No migration. Push delivery, device tokens, and the
+  grouped-delivery contract stay the same.
+- Hosts that load Admin 2.34 or newer also need `recording_studio_orderable`
+  `>= 0.12.4`. This gem still does not depend on Admin or Orderable at runtime.
+- Security: lockfile-only dependency updates (root: `debug` 1.11.0 → 1.13.3,
+  `nokogiri` 1.19.7 → 1.20.0, `puma` 8.1.4 → 8.2.1, `simplecov` 0.22.0 → 1.3.3;
+  dummy: `debug` 1.11.0 → 1.13.3, `nokogiri` 1.19.7 → 1.20.0, `puma` 8.1.4 →
+  8.2.1, `simplecov` 0.22.0 → 1.3.3). Dummy `simplecov` pin loosened from
+  `~> 0.22.0` to `~> 1.3` so the patched 1.3.3 release can resolve.
+
 ## 0.13.0
 
 ### Added
